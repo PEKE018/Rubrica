@@ -1,0 +1,31 @@
+IDENTIDAD VISUAL - Rubrica
+
+PALETRA DE COLORES:
+- Ink: #0c0c0e (texto principal, fondos oscuros)
+- Graphite: #26272b (acentos oscuros)
+- Paper: #fafafa (fondos claros)
+- Violet: #8170a8 (color de reconocimiento, acciones primarias)
+- Lilac: #c9c8ff (variaciones secundarias)
+
+TYPOGRAPHY:
+- Fuente principal: Geist Sans (system-ui stack)
+- Fuente para titulares: Instrument Serif, Merriweather, serif
+- Uso de Violet solo para acciones primarias, no para toda la interfaz
+
+LOGO ASSETS (5 variantes):
+1. logo-rubrica-color.jpg - Logo con fondo blanco
+2. logo-rubrica.png - Logo con fondo transparente
+3. logo-rubrica-transparent.png - Logo sin fondo
+4. logo-rubrica-white.png - Logo sobre fondo blanco
+5. logo-rubrica-black.png - Logo con fondo negro
+
+CLASES CSS:
+- bg-paper: background-color: var(--paper)
+- text-ink: color: var(--ink)
+- text-lilac: color: var(--lilac)
+- bg-ink: background-color: var(--ink)
+
+ESTRUCTURA:
+- Layout: bg-paper text-ink font-[instrument-serif,system-ui,sans-serif]
+- Headlines: Instrument Serif font
+- Primary actions: Violet accent color only
