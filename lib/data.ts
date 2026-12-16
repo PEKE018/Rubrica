@@ -9,6 +9,105 @@ export type Contact = {
   notes: string;
   favorite: boolean;
   createdAt: string;
+  photoPath?: string | null;
+};
+
+export type Database = {
+  public: {
+    Tables: {
+      contacts: {
+        Row: {
+          id: string;
+          user_id: string;
+          first_name: string;
+          last_name: string;
+          email: string;
+          phone: string;
+          company: string;
+          role: string;
+          notes: string;
+          favorite: boolean;
+          created_at: string;
+          photo_path: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          first_name: string;
+          last_name?: string;
+          email?: string;
+          phone?: string;
+          company?: string;
+          role?: string;
+          notes?: string;
+          favorite?: boolean;
+          created_at?: string;
+          photo_path?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          first_name?: string;
+          last_name?: string;
+          email?: string;
+          phone?: string;
+          company?: string;
+          role?: string;
+          notes?: string;
+          favorite?: boolean;
+          created_at?: string;
+          photo_path?: string | null;
+        };
+        Relationships: [];
+      };
+      lists: {
+        Row: {
+          id: string;
+          user_id: string;
+          name: string;
+          description: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          name: string;
+          description?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          name?: string;
+          description?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      list_members: {
+        Row: {
+          list_id: string;
+          contact_id: string;
+          created_at: string;
+        };
+        Insert: {
+          list_id: string;
+          contact_id: string;
+          created_at?: string;
+        };
+        Update: {
+          list_id?: string;
+          contact_id?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+    Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
+  };
 };
 
 export type ContactList = {

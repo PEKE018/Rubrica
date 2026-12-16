@@ -1,0 +1,54 @@
+Etapa 1 — Identidad y definición
+- [x] Confirmar definitivamente el nombre Rúbrica.
+- [x] Definir logo, isotipo y paleta de colores.
+- [x] Definir tipografías y sistema visual.
+- [x] Definir público inicial: DJs y productores musicales.
+- [x] Cerrar el alcance del MVP 1.0.
+- [ ] Definir el nombre de usuario y la identidad de marca en redes.
+Etapa 2 — Repositorios y entorno de desarrollo
+- [x] Crear repositorio principal en GitHub: rubrica.
+- [x] Configurar el proyecto local en VS Code.
+- [x] Inicializar Next.js + TypeScript + Tailwind.
+- [x] Organizar las carpetas según nuestra arquitectura.
+- [x] Configurar ESLint y Prettier.
+- [x] Crear .env.example y configurar .gitignore.
+- [x] Crear un README con instalación, ejecución y estructura.
+- [x] Hacer el primer commit y push.
+Etapa 3 — Backend e infraestructura
+- [x] Crear proyecto en Supabase.
+- [x] Configurar PostgreSQL y autenticación.
+- [x] Confirmar registro exitoso en Supabase (2024-12-15).
+- [x] Configurar almacenamiento de archivos.
+- [x] Definir modelo de datos inicial.
+- [x] Diseñar políticas de seguridad RLS.
+- [x] Crear migraciones de base de datos.
+- [ ] Separar entornos de desarrollo y producción.
+Etapa 4 — Hosting y publicación web
+- [ ] Elegir hosting compatible con el uso comercial del SaaS.
+- [ ] Conectar GitHub con el hosting.
+- [ ] Configurar variables de entorno.
+- [ ] Conseguir subdominio gratuito.
+- [ ] Configurar despliegues automáticos.
+- [ ] Comprobar que la web funciona en celular y escritorio.
+- [ ] Configurar páginas de error y monitoreo básico.
+Etapa 5 — Primer producto funcional
+- [x] Landing page de Rúbrica.
+- [x] Registro e inicio de sesión.
+- [ ] Configuración inicial del perfil del artista.
+- [ ] Portfolio público.
+- [ ] Formulario público de solicitudes de contratación.
+- [ ] Panel privado del artista.
+- [ ] Gestión de reservas.
+- [ ] Agenda.
+- [ ] Clientes y contactos.
+- [ ] Presupuestos.
+- [ ] Información básica de ingresos y pagos pendientes.
+Etapa 6 — Piloto
+- [ ] Crear datos de prueba.
+- [ ] Probar registro, autenticación y permisos.
+- [ ] Probar solicitudes y reservas de punta a punta.
+- [ ] Revisar seguridad y aislamiento de datos.
+- [ ] Conseguir entre 5 y 10 DJs para probarlo.
+- [ ] Recopilar errores y sugerencias.
+- [ ] Corregir problemas críticos.
+- [ ] Evaluar si los usuarios volverían a utilizarlo y pagarían por él.

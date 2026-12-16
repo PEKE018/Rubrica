@@ -1,12 +1,12 @@
 'use client';
 
-import { use, useState } from 'react';
+import { Suspense, use, useState } from 'react';
 import Link from 'next/link';
 import { notFound, useRouter } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { fullName, initials } from '@/lib/data';
 
-export default function ListaDetailPage({
+function ListaDetailContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -145,5 +145,23 @@ export default function ListaDetailPage({
         )}
       </section>
     </main>
+  );
+}
+
+export default function ListaDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8">
+          <p className="text-graphite">Cargando…</p>
+        </main>
+      }
+    >
+      <ListaDetailContent params={params} />
+    </Suspense>
   );
 }

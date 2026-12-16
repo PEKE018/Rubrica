@@ -1,12 +1,90 @@
 'use client';
 
-import { use } from 'react';
+import Image from 'next/image';
+import { Suspense, use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { fullName, initials } from '@/lib/data';
+import { createClient } from '@/lib/supabase/client';
 
-export default function ContactDetailPage({
+function ContactPhoto({
+  photoPath,
+  name,
+  fallback,
+}: {
+  photoPath: string | null | undefined;
+  name: string;
+  fallback: string;
+}) {
+  const [signedUrl, setSignedUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadPhoto(path: string) {
+      const supabase = createClient();
+      if (!supabase) {
+        setError('Supabase no está configurado.');
+        return;
+      }
+
+      try {
+        const { data, error: signedUrlError } = await supabase.storage
+          .from('photos')
+          .createSignedUrl(path, 60 * 60);
+        if (!active) return;
+        if (signedUrlError) {
+          setError(signedUrlError.message);
+          return;
+        }
+        setSignedUrl(data.signedUrl);
+      } catch (photoError) {
+        if (!active) return;
+        setError(
+          photoError instanceof Error
+            ? photoError.message
+            : 'Error desconocido.'
+        );
+      }
+    }
+
+    if (photoPath) void loadPhoto(photoPath);
+    return () => {
+      active = false;
+    };
+  }, [photoPath]);
+
+  return (
+    <div>
+      {signedUrl ? (
+        <Image
+          src={signedUrl}
+          alt={`Foto de perfil de ${name}`}
+          width={80}
+          height={80}
+          unoptimized
+          className="h-20 w-20 rounded-full object-cover"
+        />
+      ) : (
+        <span
+          aria-hidden
+          className="flex h-20 w-20 items-center justify-center rounded-full bg-lilac/60 font-serif text-3xl text-ink"
+        >
+          {fallback}
+        </span>
+      )}
+      {error && (
+        <p role="alert" className="mt-2 max-w-48 text-xs text-graphite">
+          No se pudo cargar la foto: {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ContactDetailContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -34,12 +112,12 @@ export default function ContactDetailPage({
       </Link>
 
       <div className="mt-6 flex flex-wrap items-start gap-5">
-        <span
-          aria-hidden
-          className="flex h-20 w-20 items-center justify-center rounded-full bg-lilac/60 font-serif text-3xl text-ink"
-        >
-          {initials(contact)}
-        </span>
+        <ContactPhoto
+          key={contact.photoPath ?? 'no-photo'}
+          photoPath={contact.photoPath}
+          name={fullName(contact)}
+          fallback={initials(contact)}
+        />
         <div className="flex-1">
           <h1 className="font-serif text-4xl text-ink sm:text-5xl">
             {fullName(contact)}
@@ -143,5 +221,23 @@ export default function ContactDetailPage({
         </button>
       </div>
     </main>
+  );
+}
+
+export default function ContactDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8">
+          <p className="text-graphite">Cargando…</p>
+        </main>
+      }
+    >
+      <ContactDetailContent params={params} />
+    </Suspense>
   );
 }

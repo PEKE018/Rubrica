@@ -7,13 +7,17 @@ import { saveData } from '@/lib/data';
 
 export default function EliminarCuentaPage() {
   const router = useRouter();
-  const { contacts, lists, setUser } = useStore();
+  const { contacts, lists, setUser, signOut, configured } = useStore();
   const [confirmText, setConfirmText] = useState('');
   const [done, setDone] = useState(false);
 
-  const wipe = () => {
+  const wipe = async () => {
     saveData({ contacts: [], lists: [], user: null });
-    setUser(null);
+    if (configured) {
+      await signOut().catch(() => undefined);
+    } else {
+      setUser(null);
+    }
     // Force reload so every screen re-reads the empty store.
     window.localStorage.removeItem('rubrica-mvp-v1');
     setDone(true);

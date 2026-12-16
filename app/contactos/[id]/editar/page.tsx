@@ -1,12 +1,12 @@
 'use client';
 
-import { use } from 'react';
+import { Suspense, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { notFound } from 'next/navigation';
 import ContactForm from '@/components/ContactForm';
 import { useStore } from '@/lib/store';
 
-export default function EditarContactoPage({
+function EditarContactoContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -25,6 +25,7 @@ export default function EditarContactoPage({
     role: contact.role,
     notes: contact.notes,
     favorite: contact.favorite,
+    photoPath: contact.photoPath,
   };
 
   return (
@@ -47,5 +48,23 @@ export default function EditarContactoPage({
         />
       </div>
     </main>
+  );
+}
+
+export default function EditarContactoPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8">
+          <p className="text-graphite">Cargando…</p>
+        </main>
+      }
+    >
+      <EditarContactoContent params={params} />
+    </Suspense>
   );
 }

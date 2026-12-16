@@ -23,11 +23,11 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Rubrica — Gestión de contactos y listas',
+    default: 'Rúbrica — Tus vínculos, en orden',
     template: '%s · Rubrica',
   },
   description:
-    'Organiza tus contactos, créalos, edítalos y agrúpalos en listas.',
+    'Guardá a las personas que conocés, recordá el contexto y mantené tus vínculos cerca.',
 };
 
 const nav = [

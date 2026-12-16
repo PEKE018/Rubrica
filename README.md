@@ -1,6 +1,6 @@
 # Rubrica — Gestión de contactos y listas
 
-[Next.js](https://nextjs.org) proyecto para organizar contactos y agruparlos en listas. Guarda los datos en `localStorage` del navegador, por lo que no requiere backend ni base de datos.
+[Next.js](https://nextjs.org) proyecto para organizar contactos y agruparlos en listas. Con Supabase configurado guarda los datos en PostgreSQL (solo tu cuenta) y el acceso es con correo y contraseña. Sin claves sigue en modo local (`localStorage`), sin backend.
 
 ## 📋 Tabla de contenido
 
@@ -79,12 +79,21 @@ rubrica/
 
 ## 🔧 Variables de entorno
 
-El proyecto usa `.env.example` para documentar las variables de entorno. Actualmente no requiere variables de entorno externas, ya que los datos se almacenan en `localStorage`. Si necesitas agregar alguna, crea un archivo `.env` en la raíz:
+El proyecto usa Supabase (PostgreSQL + Auth). Sin claves funciona en modo local.
+
+1. Creá un proyecto gratis en [supabase.com](https://supabase.com).
+2. En **SQL Editor**, ejecutá en orden los archivos de `supabase/migrations/`. La segunda migración crea el bucket privado `photos`, sus políticas de acceso y el campo para guardar la ruta de cada foto.
+3. Copiá `.env.example` como `.env.local` y pegá en **Settings → API** la URL y la clave `anon public`:
 
 ```
-# .env.example (ya creado)
-# NEXT_PUBLIC_EXAMPLE=
+NEXT_PUBLIC_SUPABASE_URL=https://TU-PROYECTO.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-clave-anon-publica
 ```
+
+4. En **Authentication → URL Configuration**, agregá `http://localhost:3000/auth/confirm` como Redirect URL.
+5. Ejecutá `npm run dev`, abrí `/acceso` y creá tu cuenta. Los datos locales se importan una vez si tu cuenta remota está vacía.
+
+La clave anon es pública: la seguridad está en PostgreSQL (RLS, cada usuario solo ve lo suyo). Nunca subas la clave `service_role` al cliente ni al repo. Ver detalle en `docs/SUPABASE.md`.
 
 ## 🛠️ Scripts disponibles
 

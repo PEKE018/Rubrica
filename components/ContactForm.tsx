@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
 import type { Contact } from '@/lib/data';
 
 export type ContactInput = Omit<Contact, 'id' | 'createdAt'>;
@@ -14,6 +16,7 @@ const empty: ContactInput = {
   role: '',
   notes: '',
   favorite: false,
+  photoPath: null,
 };
 
 const inputClass =
@@ -31,23 +34,102 @@ export default function ContactForm({
   onSubmit: (input: ContactInput) => void;
   onCancel: () => void;
 }) {
-  const [form, setForm] = useState<ContactInput>(initial ?? empty);
+  const [form, setForm] = useState<ContactInput & { file?: File }>(
+    initial ?? empty
+  );
   const [error, setError] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const supabase = createClient();
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   const set = (key: keyof ContactInput, value: string | boolean) =>
     setForm((prev) => ({ ...prev, [key]: value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setPreviewUrl(URL.createObjectURL(file));
+      setForm((prev) => ({ ...prev, file }));
+    } else {
+      setPreviewUrl(null);
+      setForm((prev) => ({ ...prev, file: undefined }));
+    }
+  };
+
+  const uploadPhoto = async (file: File) => {
+    if (!supabase) {
+      throw new Error('Supabase no está configurado.');
+    }
+
+    const allowedTypes: Record<string, string> = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp',
+    };
+    const extension = allowedTypes[file.type];
+    if (!extension) {
+      throw new Error('La foto debe estar en formato JPG, PNG o WebP.');
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error('La foto no puede superar los 5 MB.');
+    }
+
+    const {
+      data: { user: authenticatedUser },
+      error: authError,
+    } = await supabase.auth.getUser();
+    if (authError) throw authError;
+    if (!authenticatedUser) {
+      throw new Error('Iniciá sesión para poder subir una foto.');
+    }
+
+    const filePath = `contactos/${authenticatedUser.id}/${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await supabase.storage
+      .from('photos')
+      .upload(filePath, file, { cacheControl: '3600', upsert: false });
+    if (uploadError) throw uploadError;
+    return filePath;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.firstName.trim() && !form.lastName.trim()) {
       setError('Escribí al menos un nombre o un apellido.');
       return;
     }
-    onSubmit({
-      ...form,
-      firstName: form.firstName.trim(),
-      lastName: form.lastName.trim(),
-    });
+    setError('');
+    setUploading(true);
+    try {
+      const photoPath = form.file
+        ? await uploadPhoto(form.file)
+        : (form.photoPath ?? null);
+      onSubmit({
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        email: form.email,
+        phone: form.phone,
+        company: form.company,
+        role: form.role,
+        notes: form.notes,
+        favorite: form.favorite,
+        photoPath,
+      });
+    } catch (uploadError) {
+      setError(
+        'No se pudo guardar la foto: ' +
+          (uploadError instanceof Error
+            ? uploadError.message
+            : 'Error desconocido.')
+      );
+    } finally {
+      setUploading(false);
+    }
   };
 
   return (
@@ -157,6 +239,20 @@ export default function ContactForm({
         Marcar como favorito
       </label>
 
+      {/* Campo de upload de foto */}
+      <div>
+        <label htmlFor="photo" className={labelClass}>
+          Foto de perfil
+        </label>
+        <input
+          type="file"
+          id="photo"
+          accept=".png,.jpg,.jpeg,.webp"
+          onChange={handleFileChange}
+          className={inputClass}
+        />
+      </div>
+
       {error && (
         <p
           role="alert"
@@ -169,9 +265,10 @@ export default function ContactForm({
       <div className="flex flex-wrap gap-3 pt-1">
         <button
           type="submit"
+          disabled={uploading}
           className="rounded-full bg-brand px-6 py-2.5 font-medium text-white transition-opacity hover:opacity-90"
         >
-          {submitLabel}
+          {uploading ? 'Guardando…' : submitLabel}
         </button>
         <button
           type="button"
@@ -181,6 +278,21 @@ export default function ContactForm({
           Cancelar
         </button>
       </div>
+
+      {/* Mostrar vista previa de la foto si fue seleccionada */}
+      {previewUrl && (
+        <div className="mt-3">
+          <Image
+            src={previewUrl}
+            alt="Vista previa"
+            width={80}
+            height={80}
+            unoptimized
+            className="rounded w-20 h-20 object-cover"
+          />
+          <p className="text-xs text-graphite mt-2">Vista previa</p>
+        </div>
+      )}
     </form>
   );
 }
