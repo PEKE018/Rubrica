@@ -24,11 +24,11 @@ Etapa 3 — Backend e infraestructura
 - [x] Crear migraciones de base de datos.
 - [ ] Separar entornos de desarrollo y producción.
 Etapa 4 — Hosting y publicación web
-- [ ] Elegir hosting compatible con el uso comercial del SaaS.
-- [ ] Conectar GitHub con el hosting.
-- [ ] Configurar variables de entorno.
+- [x] Elegir hosting compatible con el uso comercial del SaaS.
+- [x] Conectar GitHub con el hosting.
+- [x] Configurar variables de entorno.
 - [ ] Conseguir subdominio gratuito.
-- [ ] Configurar despliegues automáticos.
+- [x] Configurar despliegues automáticos.
 - [ ] Comprobar que la web funciona en celular y escritorio.
 - [ ] Configurar páginas de error y monitoreo básico.
 Etapa 5 — Primer producto funcional
