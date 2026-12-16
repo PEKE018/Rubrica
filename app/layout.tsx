@@ -33,6 +33,7 @@ export const metadata: Metadata = {
 const nav = [
   { href: '/contactos', label: 'Contactos' },
   { href: '/listas', label: 'Listas' },
+  { href: '/perfil', label: 'Perfil' },
   { href: '/acceso', label: 'Acceso' },
 ];
 

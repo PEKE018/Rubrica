@@ -1,7 +1,13 @@
 'use client';
 
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { AppData, Contact, ContactList, Database } from '../data';
+import type {
+  AppData,
+  ArtistProfile,
+  Contact,
+  ContactList,
+  Database,
+} from '../data';
 
 type Client = SupabaseClient<Database>;
 
@@ -221,4 +227,39 @@ export async function importLocalToSupabase(
   }
 
   return { contacts, lists, user: null };
+}
+
+export async function loadProfile(
+  supabase: Client,
+  userId: string
+): Promise<ArtistProfile | null> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    artistName: data.artist_name,
+    artType: data.art_type,
+    profession: data.profession,
+    bio: data.bio,
+  };
+}
+
+export async function upsertProfile(
+  supabase: Client,
+  userId: string,
+  profile: ArtistProfile
+) {
+  const { error } = await supabase.from('profiles').upsert({
+    id: userId,
+    artist_name: profile.artistName,
+    art_type: profile.artType,
+    profession: profile.profession,
+    bio: profile.bio,
+    updated_at: new Date().toISOString(),
+  });
+  if (error) throw error;
 }

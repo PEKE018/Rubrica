@@ -34,7 +34,7 @@ Etapa 4 — Hosting y publicación web
 Etapa 5 — Primer producto funcional
 - [x] Landing page de Rúbrica.
 - [x] Registro e inicio de sesión.
-- [ ] Configuración inicial del perfil del artista.
+- [x] Configuración inicial del perfil del artista.
 - [ ] Portfolio público.
 - [ ] Formulario público de solicitudes de contratación.
 - [ ] Panel privado del artista.

@@ -102,6 +102,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      profiles: {
+        Row: {
+          id: string;
+          artist_name: string;
+          art_type: string;
+          profession: string;
+          bio: string;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          artist_name?: string;
+          art_type?: string;
+          profession?: string;
+          bio?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          artist_name?: string;
+          art_type?: string;
+          profession?: string;
+          bio?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
@@ -247,6 +274,13 @@ export function saveData(data: AppData): void {
   if (typeof window === 'undefined') return;
   window.localStorage.setItem(KEY, JSON.stringify(data));
 }
+
+export type ArtistProfile = {
+  artistName: string;
+  artType: string;
+  profession: string;
+  bio: string;
+};
 
 export function fullName(contact: Contact): string {
   return `${contact.firstName} ${contact.lastName}`.trim();
