@@ -27,10 +27,10 @@ Etapa 4 — Hosting y publicación web
 - [x] Elegir hosting compatible con el uso comercial del SaaS.
 - [x] Conectar GitHub con el hosting.
 - [x] Configurar variables de entorno.
-- [ ] Conseguir subdominio gratuito.
+- [x] Conseguir subdominio gratuito.
 - [x] Configurar despliegues automáticos.
-- [ ] Comprobar que la web funciona en celular y escritorio.
-- [ ] Configurar páginas de error y monitoreo básico.
+- [x] Comprobar que la web funciona en celular y escritorio.
+- [x] Configurar páginas de error y monitoreo básico.
 Etapa 5 — Primer producto funcional
 - [x] Landing page de Rúbrica.
 - [x] Registro e inicio de sesión.
